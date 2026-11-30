@@ -2,6 +2,10 @@ version: 2
 updates:
 - package-ecosystem: cargo
   directory: /desktop/src-tauri
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
   schedule:
     interval: weekly
     day: monday
@@ -20,6 +24,10 @@ updates:
       - patch
 - package-ecosystem: gradle
   directory: /android
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
   schedule:
     interval: weekly
     day: monday
@@ -38,6 +46,10 @@ updates:
       - patch
 - package-ecosystem: npm
   directory: /desktop
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
   schedule:
     interval: weekly
     day: monday
@@ -56,6 +68,10 @@ updates:
       - patch
 - package-ecosystem: github-actions
   directory: /
+  ignore:
+  - dependency-name: '*'
+    update-types:
+    - version-update:semver-major
   schedule:
     interval: weekly
     day: monday
