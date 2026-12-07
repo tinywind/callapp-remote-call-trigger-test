@@ -13,3 +13,13 @@ The official Gradle 9.8.2 wrapper pins its distribution SHA-256, and its wrapper
 The Android receiver starts only after a private shared token is configured. The HTTP and FCM entry points apply the same token check, and the old public `dev-token` value cannot be used. Existing private saved tokens remain available; the Android input masks them.
 
 Run `node --test tools/fcm-security.test.mjs` from the repository root. Node 24 and 26 pass four tests each. The CLI rejects a missing or legacy public token before any fetch attempt. The accepted fixture path creates a temporary RSA key, verifies the real RS256 OAuth assertion, and checks the exact Google token and FCM request URLs through an intercepted fetch. It sends no request to Google and no message to a device. Temporary credentials are removed after the test.
+
+## Split verification entry points
+
+Run `make verify-push` for the fast local push gate (FCM security tests,
+desktop `tsc --noEmit` + worker-capped `vitest run`, and Android JVM
+`testDebugUnitTest` without APK packaging or Android lint). Run
+`make verify-full` (or `make verify`) for full local verification including
+`desktop` production bundle build (`npm run build`) and Android
+`assembleDebug test lint`. Both targets cap concurrency to roughly half the
+host CPU cores via `VERIFY_WORKERS`.

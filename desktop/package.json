@@ -5,8 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
+    "typecheck": "tsc --noEmit",
     "build": "tsc && vite build",
     "test": "vitest run",
+    "verify:push": "npm run typecheck && npm test",
+    "verify:full": "npm run build && npm test",
+    "verify": "npm run verify:full",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build"
   },

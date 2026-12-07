@@ -246,6 +246,21 @@ Invoke-RestMethod `
   -Body '{"number":"+821012345678"}'
 ```
 
+## Verification
+
+Verification is split into a fast push gate and a full verification target,
+each capping worker concurrency (`VERIFY_WORKERS`) to roughly half the host CPU
+cores:
+
+```bash
+make verify-push  # FCM security tests, desktop typecheck + Vitest, Android JVM unit tests
+make verify-full  # FCM security tests, desktop build + Vitest, Android assembleDebug + test + lint
+make verify       # alias of verify-full
+```
+
+From `desktop/`, the equivalent npm scripts are `npm run verify:push`,
+`npm run verify:full`, and `npm run verify`.
+
 ## Validation status
 
 Hardware validation recorded: 2026-05-13, Asia/Seoul. The
